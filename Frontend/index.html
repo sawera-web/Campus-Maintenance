@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Campus Maintenance System</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand" href="#">
+<i class="fas fa-building"></i>
+CampusCare
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+<li class="nav-item"><a class="nav-link" href="#report">Report Issue</a></li>
+<li class="nav-item"><a class="nav-link" href="#complaints">Complaints</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section" id="home">
+<div class="container">
+<div class="hero-content">
+<span class="hero-tag">CAMPUS CARE & MANAGEMENT</span>
+
+<h1>
+A Cleaner Campus,<br>
+A Better Future.
+</h1>
+
+<p>
+Government Polytechnic Institute
+<br>
+Report maintenance and cleanliness issues
+and help us make our campus better.
+</p>
+
+<a href="#report" class="btn hero-btn">
+<i class="fas fa-plus-circle"></i>
+Report an Issue
+</a>
+</div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="container dashboard-section" id="dashboard">
+
+<div class="section-heading">
+<span>OVERVIEW</span>
+<h2>Campus Dashboard</h2>
+<p>Monitor campus complaints and their progress.</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-3 col-6">
+<div class="stat-card">
+<div class="stat-icon blue">
+<i class="fas fa-clipboard-list"></i>
+</div>
+<h3 id="totalComplaints">0</h3>
+<p>Total Complaints</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="stat-card">
+<div class="stat-icon orange">
+<i class="fas fa-clock"></i>
+</div>
+<h3 id="pendingCount">0</h3>
+<p>Pending</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="stat-card">
+<div class="stat-icon purple">
+<i class="fas fa-spinner"></i>
+</div>
+<h3 id="progressCount">0</h3>
+<p>In Progress</p>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="stat-card">
+<div class="stat-icon green">
+<i class="fas fa-check-circle"></i>
+</div>
+<h3 id="resolvedCount">0</h3>
+<p>Resolved</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- COMPLAINT FORM -->
+<section class="container main-section" id="report">
+
+<div class="section-heading">
+<span>REPORT A PROBLEM</span>
+<h2>Submit a Complaint</h2>
+<p>Help us improve your campus by reporting an issue.</p>
+</div>
+
+<div class="form-card">
+
+<form id="complaintForm">
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label">Your Name</label>
+<input type="text" id="name" class="form-control"
+placeholder="Enter your full name" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Complaint Category</label>
+<select id="category" class="form-select" required>
+<option value="">Select Category</option>
+<option>Cleaning</option>
+<option>Electrical</option>
+<option>Plumbing</option>
+<option>Furniture</option>
+<option>Maintenance</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Campus Location</label>
+<input type="text" id="location" class="form-control"
+placeholder="e.g. Room 101, Washroom" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Priority</label>
+<select id="priority" class="form-select" required>
+<option value="">Select Priority</option>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+</div>
+
+<div class="col-12">
+<label class="form-label">Complaint Description</label>
+<textarea id="description" class="form-control"
+rows="4" placeholder="Describe the issue..."
+required></textarea>
+</div>
+
+<div class="col-12">
+<button type="submit" class="btn submit-btn">
+<i class="fas fa-paper-plane"></i>
+Submit Complaint
+</button>
+</div>
+
+</div>
+</form>
+
+<p id="formStatus"></p>
+
+</div>
+</section>
+
+<!-- COMPLAINTS TABLE -->
+<section class="container main-section" id="complaints">
+
+<div class="section-heading">
+<span>TRACK ISSUES</span>
+<h2>Recent Complaints</h2>
+<p>View and manage all reported campus issues.</p>
+</div>
+
+<div class="table-card">
+
+<div class="table-responsive">
+
+<table class="table align-middle">
+
+<thead>
+<tr>
+<th>Complaint ID</th>
+<th>Category</th>
+<th>Location</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="complaintsTable">
+<tr>
+<td colspan="6" class="text-center">
+    No complaints found.
+</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+<div class="container">
+
+<div class="section-heading">
+<span>WHY CAMPUSCARE?</span>
+<h2>Building a Better Campus</h2>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="feature-card">
+<i class="fas fa-broom"></i>
+<h5>Clean Environment</h5>
+<p>Maintain a clean and healthy campus for everyone.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-card">
+<i class="fas fa-tools"></i>
+<h5>Quick Maintenance</h5>
+<p>Report problems and monitor their progress.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="feature-card">
+<i class="fas fa-users"></i>
+<h5>Student Participation</h5>
+<p>Work together to improve our institute.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container text-center">
+<h5>CampusCare</h5>
+<p>Government Polytechnic Institute</p>
+<p>© 2026 Campus Maintenance & Cleanliness Monitoring System</p>
+</div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

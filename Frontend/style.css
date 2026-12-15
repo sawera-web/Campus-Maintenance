@@ -1,0 +1,375 @@
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f7fb;
+    color: #17243c;
+}
+
+:root {
+    --primary: #142b50;
+    --secondary: #2563eb;
+    --light: #f5f7fb;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--primary);
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 23px;
+    font-weight: 700;
+    color: white !important;
+}
+
+.navbar-brand i {
+    color: #60a5fa;
+    margin-right: 8px;
+}
+
+.nav-link {
+    color: #e5eaf3 !important;
+    margin-left: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #60a5fa !important;
+}
+
+/* HERO SECTION */
+.hero-section {
+    height: 590px;
+    display: flex;
+    align-items: center;
+
+    background-image:
+    linear-gradient(
+        to right,
+        rgba(10, 25, 48, 0.85),
+        rgba(10, 25, 48, 0.25)
+    ),
+    url("/Frontend/image/collage\ img.jpeg");
+
+    background-size: cover;
+    background-position: center 40%;
+    background-repeat: no-repeat;
+
+    color: white;
+}
+
+.hero-content {
+    padding: 0;
+    max-width: 650px;
+}
+
+.hero-tag {
+    color: #93c5fd;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: 44px;
+    font-weight: 800;
+    margin: 18px 0;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: white;
+}
+
+.hero-btn {
+    background: #2563eb;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.hero-btn:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: 400px;
+        background-position: center;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+}
+
+/* SECTION HEADINGS */
+.dashboard-section,
+.main-section {
+    padding-top: 65px;
+    padding-bottom: 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    font-weight: 750;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* DASHBOARD CARDS */
+.stat-card {
+    background: white;
+    padding: 30px 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+}
+
+/* DASHBOARD ICONS */
+.stat-icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto auto 18px;
+    font-size: 32px;
+}
+
+.blue {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+.orange {
+    color: #ea580c;
+    background: #ffedd5;
+}
+
+.purple {
+    color: #9333ea;
+    background: #f3e8ff;
+}
+
+.green {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.stat-card p {
+    color: #718096;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* FORM CARD */
+.form-card,
+.table-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.submit-btn {
+    background: #142b50;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background: #2563eb;
+    color: white;
+}
+
+#formStatus {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* COMPLAINT TABLE */
+.table-card {
+    overflow: hidden;
+}
+
+.table {
+    min-width: 750px;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+    padding: 17px 12px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 16px 12px;
+    font-size: 13px;
+    color: #475569;
+}
+
+/* FEATURES SECTION */
+.features-section {
+    background: #eef3fa;
+    padding: 70px 0;
+    margin-top: 70px;
+}
+
+.feature-card {
+    background: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 13px;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+}
+
+.feature-card i {
+    font-size: 38px;
+    color: #2563eb;
+    margin-bottom: 18px;
+}
+
+.feature-card h5 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+.footer {
+    background: #142b50;
+    color: white;
+    padding: 35px 0 20px;
+}
+
+.footer h5 {
+    font-weight: 700;
+}
+
+.footer p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    .hero-section {
+        min-height: 350px;
+        background-position: center;
+    }
+
+    .hero-content {
+        padding: 40px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .form-card,
+    .table-card {
+        padding: 18px;
+    }
+
+    .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .stat-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 27px;
+    }
+
+    .stat-card h3 {
+        font-size: 25px;
+    }
+}
